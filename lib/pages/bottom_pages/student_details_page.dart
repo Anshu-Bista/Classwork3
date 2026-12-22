@@ -1,32 +1,34 @@
 import 'package:classwork3/models/student_model.dart';
-import 'package:classwork3/pages/bottom_pages/output_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 class StudentDetailsPage extends StatefulWidget {
-  const StudentDetailsPage({super.key});
+  const StudentDetailsPage({
+    super.key,
+    required this.lstStudents,
+    required this.onViewStudents,
+  });
+
+  final List<StudentModel> lstStudents;
+  final VoidCallback onViewStudents;
 
   @override
   State<StudentDetailsPage> createState() => _StudentDetailsPageState();
 }
 
 class _StudentDetailsPageState extends State<StudentDetailsPage> {
-    final _formKey = GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();
 
   final _fnameController = TextEditingController();
   final _lnameController = TextEditingController();
 
-  List<StudentModel> lstStudents = [];
-
   String? _selectedCity;
 
-  // List of cities
   final List<String> _cities = [
     "Chitwan",
     "Kathmandu",
     "Pokhara",
   ];
 
-  // Add student function
   void addStudent() {
     if (!_formKey.currentState!.validate()) {
       return;
@@ -39,17 +41,12 @@ class _StudentDetailsPageState extends State<StudentDetailsPage> {
     );
 
     setState(() {
-      lstStudents.add(student);
-
-      // Reset dropdown
+      widget.lstStudents.add(student);
       _selectedCity = null;
     });
 
-    // Clear text fields
     _fnameController.clear();
     _lnameController.clear();
-
-    
   }
 
   @override
@@ -58,6 +55,7 @@ class _StudentDetailsPageState extends State<StudentDetailsPage> {
     _lnameController.dispose();
     super.dispose();
   }
+
   @override
   Widget build(BuildContext context) {
     return SizedBox.expand(
@@ -175,16 +173,7 @@ class _StudentDetailsPageState extends State<StudentDetailsPage> {
 
                   Expanded(
                     child: ElevatedButton.icon(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => OutputPage(
-                              lstStudents: lstStudents,
-                            ),
-                          ),
-                        );
-                      },
+                      onPressed: widget.onViewStudents,
                       icon: const Icon(Icons.visibility),
                       label: const Text('View Students'),
                       style: ElevatedButton.styleFrom(
@@ -202,11 +191,10 @@ class _StudentDetailsPageState extends State<StudentDetailsPage> {
 
               const SizedBox(height: 40),
 
-              // Student count
               Text(
-                lstStudents.isEmpty
+                widget.lstStudents.isEmpty
                     ? "No Data"
-                    : "Total Students: ${lstStudents.length}",
+                    : "Total Students: ${widget.lstStudents.length}",
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 24,

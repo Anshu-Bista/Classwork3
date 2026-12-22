@@ -11,43 +11,30 @@ class OutputPage extends StatefulWidget {
 }
 
 class _OutputPageState extends State<OutputPage> {
-    late List<StudentModel> students;
-
-  @override
-  void initState() {
-    super.initState();
-    students = List.from(widget.lstStudents);
-  }
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      child: students.isEmpty
+      child: widget.lstStudents.isEmpty
           ? const Center(
-              child: Text(
-                'No Students Found',
-                style: TextStyle(fontSize: 20),
-              ),
+              child: Text('No Students Found', style: TextStyle(fontSize: 20)),
             )
           : ListView.separated(
-              itemCount: students.length,
+              itemCount: widget.lstStudents.length,
               separatorBuilder: (context, index) => const Divider(),
               itemBuilder: (context, index) {
                 return ListTile(
                   leading: const Icon(Icons.person),
                   title: Text(
-                    '${students[index].fname} ${students[index].lname}',
+                    '${widget.lstStudents[index].fname} ${widget.lstStudents[index].lname}',
                   ),
-                  subtitle: Text(students[index].city),
+                  subtitle: Text(widget.lstStudents[index].city),
                   trailing: IconButton(
                     onPressed: () {
                       setState(() {
-                        students.removeAt(index);
+                        widget.lstStudents.removeAt(index);
                       });
                     },
-                    icon: const Icon(
-                      Icons.delete,
-                      color: Colors.red,
-                    ),
+                    icon: const Icon(Icons.delete, color: Colors.red),
                   ),
                 );
               },
