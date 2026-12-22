@@ -1,11 +1,15 @@
-class AreaCircleModel {
-  final double radius;
+class SIModel {
+  final double principle;
+  final double rate;
+  final double time;
 
-  AreaCircleModel({
-    required this.radius,
+  SIModel({
+    required this.principle,
+    required this.rate,
+    required this.time,
   });
 
-  double calculateArea() {
-    return 3.14159 * radius * radius;
+  double calculateSI(){
+    return (principle * time * rate) / 100;
   }
 }
