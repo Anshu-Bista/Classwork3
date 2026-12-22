@@ -1,6 +1,7 @@
 import 'package:classwork3/pages/bottom_pages/aoc_page.dart';
 import 'package:classwork3/pages/bottom_pages/arithmetic_page.dart';
 import 'package:classwork3/pages/bottom_pages/si_page.dart';
+import 'package:classwork3/pages/bottom_pages/student_details_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DashboardPage extends StatefulWidget {
@@ -13,7 +14,7 @@ class DashboardPage extends StatefulWidget {
 class _DashboardPageState extends State<DashboardPage> {
   int _selectedIndex = 0;
 
-  List<Widget> lstBottomPage = [AocPage(), SiPage(), ArithmeticPage()];
+  List<Widget> lstBottomPage = [AocPage(), SiPage(), ArithmeticPage(), StudentDetailsPage()];
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +30,10 @@ class _DashboardPageState extends State<DashboardPage> {
           BottomNavigationBarItem(
             icon: Icon(Icons.calculate),
             label: "Arithmetic",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: "Student",
           ),
         ],
         backgroundColor: Colors.orange[400],
