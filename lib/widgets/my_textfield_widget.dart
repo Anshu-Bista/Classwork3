@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 class MyTextFieldWidget extends StatelessWidget {
-  const new({
+  const MyTextFieldWidget({
     super.key,
     required this.controller,
     required this.labelText,
     required this.errorText,
-    this.isObscure=false
+    this.isObscure = false,
   });
 
   final TextEditingController controller;
@@ -19,7 +19,7 @@ class MyTextFieldWidget extends StatelessWidget {
     return TextFormField(
       obscureText: isObscure,
       controller: controller,
-      keyboardType: TextInputType.number,
+      keyboardType: TextInputType.numberWithOptions(decimal: true),
       decoration: InputDecoration(
         filled: true,
         fillColor: const Color.fromARGB(255, 238, 237, 234),
@@ -34,34 +34,33 @@ class MyTextFieldWidget extends StatelessWidget {
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15),
-          borderSide: BorderSide(
-            color: Colors.deepPurple,
-          ),
+          borderSide: BorderSide(color: Colors.deepPurple),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15),
-          borderSide: BorderSide(
-            color: Colors.deepPurple,
-          ),
+          borderSide: BorderSide(color: Colors.deepPurple),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15),
-          borderSide: BorderSide(
-            color: Colors.black,
-          ),
+          borderSide: BorderSide(color: Colors.black),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15),
-          borderSide: BorderSide(
-            color: Colors.black,
-          ),
+          borderSide: BorderSide(color: Colors.black),
         ),
       ),
       cursorColor: Colors.indigo,
       validator: (value) {
-        if (value == null || value.isEmpty) {
+        if (value == null || value.trim().isEmpty) {
           return errorText;
         }
+
+        final number = double.tryParse(value.trim());
+
+        if (number == null || number < 0) {
+          return "Please enter a valid number";
+        }
+
         return null;
       },
     );

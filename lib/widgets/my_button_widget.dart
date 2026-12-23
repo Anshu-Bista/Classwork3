@@ -1,11 +1,13 @@
+
 import 'package:material_ui/material_ui.dart';
 
 class MyButtonWidget extends StatelessWidget {
-  const new({
+  const MyButtonWidget({
     super.key,
     required this.text,
     required this.onPressed,
   });
+
   final String text;
   final VoidCallback? onPressed;
 
@@ -18,11 +20,13 @@ class MyButtonWidget extends StatelessWidget {
           backgroundColor: const Color.fromARGB(255, 192, 145, 5),
           foregroundColor: Colors.white,
           elevation: 2,
-          textStyle: TextStyle(
+          textStyle: const TextStyle(
             fontSize: 16,
-            fontWeight: .bold,
+            fontWeight: FontWeight.bold,
           ),
-          shape: RoundedRectangleBorder(borderRadius: .circular(15)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(15),
+          ),
         ),
         onPressed: onPressed,
         child: Text(text),
