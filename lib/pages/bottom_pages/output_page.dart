@@ -1,4 +1,5 @@
 import 'package:classwork3/models/student_model.dart';
+import 'package:classwork3/widgets/my_snackbar.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OutputPage extends StatefulWidget {
@@ -33,6 +34,11 @@ class _OutputPageState extends State<OutputPage> {
                       setState(() {
                         widget.lstStudents.removeAt(index);
                       });
+                      showMySnackBar(
+                        context: context,
+                        message: "Student deleted successfully",
+                        color: Colors.red,
+                      );
                     },
                     icon: const Icon(Icons.delete, color: Colors.red),
                   ),

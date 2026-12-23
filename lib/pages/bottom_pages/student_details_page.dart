@@ -1,4 +1,8 @@
+
 import 'package:classwork3/models/student_model.dart';
+import 'package:classwork3/widgets/my_snackbar.dart';
+import 'package:classwork3/widgets/my_textfield_widget.dart';
+import 'package:classwork3/widgets/my_button_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
 class StudentDetailsPage extends StatefulWidget {
@@ -29,6 +33,8 @@ class _StudentDetailsPageState extends State<StudentDetailsPage> {
     "Pokhara",
   ];
 
+  final _gap = const SizedBox(height: 20);
+
   void addStudent() {
     if (!_formKey.currentState!.validate()) {
       return;
@@ -47,6 +53,12 @@ class _StudentDetailsPageState extends State<StudentDetailsPage> {
 
     _fnameController.clear();
     _lnameController.clear();
+
+    showMySnackBar(
+      context: context,
+      message: "Student added successfully",
+      color: Colors.green,
+    );
   }
 
   @override
@@ -60,61 +72,34 @@ class _StudentDetailsPageState extends State<StudentDetailsPage> {
   Widget build(BuildContext context) {
     return SizedBox.expand(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20.0),
+        padding: const EdgeInsets.all(20),
         child: Form(
           key: _formKey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: 20),
+              _gap,
 
-              // First Name
-              TextFormField(
+              MyTextFieldWidget(
                 controller: _fnameController,
-                decoration: InputDecoration(
-                  labelText: 'First Name',
-                  hintText: 'Enter first name',
-                  prefixIcon: const Icon(Icons.person),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  filled: true,
-                  fillColor: Colors.grey.shade50,
-                ),
-                validator: (value) {
-                  if (value == null || value.trim().isEmpty) {
-                    return 'Please enter first name';
-                  }
-                  return null;
-                },
+                labelText: "First Name",
+                errorText: "Please enter first name",
+                keyboardType: TextInputType.name,
+                prefixIcon: Icons.person,
               ),
 
-              const SizedBox(height: 20),
+              _gap,
 
-              // Last Name
-              TextFormField(
+              MyTextFieldWidget(
                 controller: _lnameController,
-                decoration: InputDecoration(
-                  labelText: 'Last Name',
-                  hintText: 'Enter last name',
-                  prefixIcon: const Icon(Icons.person_outline),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  filled: true,
-                  fillColor: Colors.grey.shade50,
-                ),
-                validator: (value) {
-                  if (value == null || value.trim().isEmpty) {
-                    return 'Please enter last name';
-                  }
-                  return null;
-                },
+                labelText: "Last Name",
+                errorText: "Please enter last name",
+                keyboardType: TextInputType.name,
+                prefixIcon: Icons.person_outline,
               ),
 
-              const SizedBox(height: 20),
+              _gap,
 
-              // City Dropdown
               DropdownButtonFormField<String>(
                 initialValue: _selectedCity,
                 items: _cities.map((city) {
@@ -123,26 +108,23 @@ class _StudentDetailsPageState extends State<StudentDetailsPage> {
                     child: Text(city),
                   );
                 }).toList(),
-
                 onChanged: (value) {
                   setState(() {
                     _selectedCity = value;
                   });
                 },
-
                 decoration: InputDecoration(
-                  labelText: 'City',
+                  labelText: "City",
                   prefixIcon: const Icon(Icons.location_city),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(15),
                   ),
                   filled: true,
                   fillColor: Colors.grey.shade50,
                 ),
-
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please select a city';
+                    return "Please select a city";
                   }
                   return null;
                 },
@@ -150,40 +132,21 @@ class _StudentDetailsPageState extends State<StudentDetailsPage> {
 
               const SizedBox(height: 30),
 
-              // Buttons
               Row(
                 children: [
                   Expanded(
-                    child: ElevatedButton.icon(
+                    child: MyButtonWidget(
+                      text: "Add Student",
                       onPressed: addStudent,
-                      icon: const Icon(Icons.add),
-                      label: const Text('Add Student'),
-                      style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 15),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        backgroundColor: Colors.blue,
-                        foregroundColor: Colors.white,
-                      ),
                     ),
                   ),
 
                   const SizedBox(width: 15),
 
                   Expanded(
-                    child: ElevatedButton.icon(
+                    child: MyButtonWidget(
+                      text: "View Students",
                       onPressed: widget.onViewStudents,
-                      icon: const Icon(Icons.visibility),
-                      label: const Text('View Students'),
-                      style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 15),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        backgroundColor: Colors.orange,
-                        foregroundColor: Colors.white,
-                      ),
                     ),
                   ),
                 ],
